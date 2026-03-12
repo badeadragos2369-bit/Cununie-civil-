@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Florentina & Dragoș</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Montserrat',sans-serif;
+text-align:center;
+background:#fafafa;
+color:#333;
+scroll-behavior:smooth;
+}
+
+.cover{
+height:100vh;
+background:url("poza1.jpg") center/cover no-repeat;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.cover h1{
+font-family:'Playfair Display',serif;
+font-size:70px;
+margin:0;
+animation:fadeIn 2s;
+}
+
+.cover p{
+font-size:22px;
+margin-top:10px;
+}
+
+.section{
+padding:80px 20px;
+max-width:900px;
+margin:auto;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.section h2{
+font-family:'Playfair Display',serif;
+font-size:36px;
+margin-bottom:20px;
+}
+
+.middle-image{
+width:100%;
+max-width:700px;
+border-radius:12px;
+margin-top:30px;
+}
+
+.details{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.countdown{
+font-size:28px;
+margin-top:20px;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:12px;
+margin-top:20px;
+}
+
+input,textarea,select{
+padding:12px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+padding:14px;
+border:none;
+background:black;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+.map{
+margin-top:40px;
+border-radius:10px;
+overflow:hidden;
+}
+
+.footer-image{
+width:100%;
+margin-top:60px;
+}
+
+.whatsapp{
+margin-top:20px;
+display:inline-block;
+background:#25D366;
+color:white;
+padding:12px 20px;
+border-radius:6px;
+text-decoration:none;
+}
+
+.mapbtn{
+display:inline-block;
+margin-top:20px;
+background:#4285F4;
+color:white;
+padding:12px 20px;
+border-radius:6px;
+text-decoration:none;
+}
+
+footer{
+padding:30px;
+color:#777;
+font-size:14px;
+}
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUZICA -->
+<audio autoplay loop>
+<source src="muzica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COVER -->
+<section class="cover">
+
+<h1>Florentina & Dragoș</h1>
+<p>Vă invită cu drag la cununia lor civilă</p>
+
+</section>
+
+<!-- INVITATIE -->
+<section class="section">
+
+<h2>Invitație</h2>
+
+<p>
+Cu inimile pline de emoție și bucurie, noi, <b>Florentina și Dragoș</b>,
+vă invităm să ne fiți alături într-una dintre cele mai importante zile din viața noastră.
+</p>
+
+<p>
+Dorim să împărtășim cu voi începutul acestei frumoase povești,
+înconjurați de familie, prieteni și oameni dragi.
+</p>
+
+<p>
+Alături de noi vor fi și nașii noștri dragi  
+<b>Bianca și Andrei</b>.
+</p>
+
+<img src="poza2.jpg" class="middle-image">
+
+</section>
+
+<!-- DETALII -->
+<section class="section">
+
+<h2>Detalii eveniment</h2>
+
+<div class="details">
+
+<p><b>Eveniment:</b> Cununie civilă</p>
+
+<p><b>Data:</b> 05 Iunie 2026</p>
+
+<p><b>Locația:</b> Happy Marriage – Salonul Gold</p>
+
+<p><b>Ceremonia:</b> 18:00 (în curtea localului)</p>
+
+<p><b>Petrecerea:</b> 19:00</p>
+
+<div id="countdown" class="countdown"></div>
+
+</div>
+
+</section>
+
+<!-- MAP -->
+<section class="section">
+
+<h2>Locația</h2>
+
+<div class="map">
+
+<iframe
+width="100%"
+height="350"
+frameborder="0"
+style="border:0"
+src="https://www.google.com/maps?q=Happy+Marriage+Salonul+Gold&output=embed"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<a class="mapbtn" 
+href="https://www.google.com/maps/search/?api=1&query=Happy+Marriage+Salonul+Gold" 
+target="_blank">
+Deschide navigația
+</a>
+
+</section>
+
+<!-- RSVP -->
+<section class="section">
+
+<h2>Confirmă participarea</h2>
+
+<p>Vă rugăm să confirmați participarea până la 15 Mai 2026.</p>
+
+<form action="https://formspree.io/f/meergnja" method="POST">
+
+<input type="text" name="Nume_invitat" placeholder="Numele tău" required>
+
+<input type="number" name="Numar_persoane" placeholder="Număr persoane" min="1" required>
+
+<select name="Participare" required>
+
+<option value="">Participi?</option>
+
+<option value="Particip">Particip</option>
+
+<option value="Nu particip">Nu particip</option>
+
+</select>
+
+<button type="submit">Trimite confirmarea</button>
+
+</form>
+
+<a class="whatsapp" 
+href="https://wa.me/0736653251" 
+target="_blank">
+Confirmă prin WhatsApp
+</a>
+
+</section>
+
+<img src="poza3.jpg" class="footer-image">
+
+<footer>
+
+Florentina & Dragoș ❤️  
+05 Iunie 2026
+
+</footer>
+
+<script>
+
+const sections = document.querySelectorAll(".section");
+
+window.addEventListener("scroll",()=>{
+
+sections.forEach(sec=>{
+const top = sec.getBoundingClientRect().top;
+if(top < window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+
+});
+
+const target = new Date("Jun 05, 2026 18:00:00").getTime();
+
+setInterval(function(){
+
+const now = new Date().getTime();
+const distance = target - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+days+" zile "+hours+" ore "+minutes+" min "+seconds+" sec";
+
+},1000);
+
+</script>
+
+</body>
+</html>
